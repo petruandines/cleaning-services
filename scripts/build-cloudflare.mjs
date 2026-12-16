@@ -80,6 +80,12 @@ for (const route of analyticsRoutes) {
   if (privateAnalytics.test(route)) continue;
   const path = route === '/' ? 'index.html' : route.endsWith('/') ? route.slice(1)+'index.html' : route.slice(1);
   if (!analyticsPages.has(path)) throw new Error('Sitemap public page not instrumented: '+path);
+  // Every canonical public page must expose the documented interventions in its navigation.
+  const html = readFileSync(join(out, path), 'utf8');
+  const navs = [...html.matchAll(/<nav\b[^>]*>[\s\S]*?<\/nav>/gi)].map(m => m[0]);
+  if (!navs.some(nav => /<a\b[^>]*href=["']\/interventii\/["'][^>]*>\s*Intervenții\s*<\/a>/i.test(nav))) {
+    throw new Error('Public navigation missing Intervenții: ' + path);
+  }
 }
 console.log('Analytics:', analyticsPages.size, 'canonical public pages; consent-gated; private routes excluded.');
 writeFileSync(join(out, '_redirects'), [
