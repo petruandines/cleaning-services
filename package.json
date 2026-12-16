@@ -4,7 +4,8 @@
   "description": "Site HTML/CSS/JavaScript pregătit pentru GitHub Pages în repository-ul `cleaning-services`.",
   "scripts": {
     "build:portal": "node scripts/build-portal-v2.mjs",
-    "test:portal": "node --test portal-v2-frontend/test/*.test.mjs"
+    "test:portal": "node --test portal-v2-frontend/test/*.test.mjs",
+    "build:interventii": "node scripts/build-interventii.mjs"
   },
   "repository": {
     "type": "git",

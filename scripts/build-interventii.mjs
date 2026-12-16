@@ -1,0 +1,61 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
+const base='https://petruandines.com';
+const read=p=>fs.readFileSync(path.join(root,p),'utf8');
+const write=(p,s)=>{const f=path.join(root,p);fs.mkdirSync(path.dirname(f),{recursive:true});fs.writeFileSync(f,s)};
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const json=v=>JSON.stringify(v).replace(/</g,'\\u003c');
+const url=d=>'/interventii/'+d.slug+'/';
+const abs=p=>base+'/'+p.replace(/^\//,'');
+const data=fs.readdirSync(path.join(root,'data/interventii')).filter(f=>f.endsWith('.json')).map(f=>JSON.parse(read('data/interventii/'+f))).sort((a,b)=>b.date.localeCompare(a.date));
+const seen=new Set();
+for(const d of data){
+ if(!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(d.slug)||seen.has(d.slug)||!d.title||!d.seoTitle||!d.description||!d.summary||!d.photos?.length||!d.date||!d.published||!d.dateLabel||!d.facts?.length||!d.sections?.length) throw Error('Fișă incompletă sau slug duplicat: '+d.slug);
+ seen.add(d.slug);
+ for(const p of d.photos)if(!p.alt||!p.caption||!p.width||!p.height||!p.file.startsWith('assets/img/interventii/')||p.file.includes('..')||!fs.existsSync(path.join(root,p.file)))throw Error('Imagine invalidă: '+p.file);
+ if(!d.ogImage||!fs.existsSync(path.join(root,d.ogImage)))throw Error('Imagine OG lipsă: '+d.slug);
+}
+const homepage=read('index.html');
+const extract=(tag)=>homepage.match(new RegExp('<'+tag+'\\b[\\s\\S]*?<\\/'+tag+'>','i'))?.[0];
+let header=extract('header'),footer=extract('footer');
+if(!header||!footer)throw Error('Header/footer indisponibile');
+const normalize=s=>s.replaceAll('/cleaning-services/','/').replaceAll('https://petruandines.github.io/catalog','https://petruandines.com/catalog');
+header=normalize(header);footer=normalize(footer);
+if(!header.includes('href="/interventii/"'))header=header.replace('<a href="/oferte/">','<a href="/interventii/" aria-current="true">Intervenții</a>\n      <a href="/oferte/">');
+else header=header.replace('href="/interventii/"','href="/interventii/" aria-current="true"');
+if(!footer.includes('href="/interventii/"'))footer=footer.replace('<a href="/preturi/">','<a href="/interventii/">Intervenții documentate</a><a href="/preturi/">');
+const pageTemplate=read('templates/interventii-page.html');
+const crumb=(title,detail=false)=>'<nav class="crumb" aria-label="Fir de navigare"><a href="/">Acasă</a><span aria-hidden="true">/</span>'+ (detail?'<a href="/interventii/">Intervenții</a><span aria-hidden="true">/</span>':'')+'<span aria-current="page">'+esc(title)+'</span></nav>';
+const breadcrumb=(d)=>({'@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':1,'name':'Acasă','item':base+'/'},{'@type':'ListItem','position':2,'name':'Intervenții documentate','item':base+'/interventii/'},...(d?[{'@type':'ListItem','position':3,'name':d.title,'item':base+url(d)}]:[])]});
+const business={'@type':['LocalBusiness','ProfessionalService'],'@id':base+'/#business','name':'Petru & Inés','legalName':'Măcriș Petru Ionatan Persoană Fizică Autorizată','url':base+'/','telephone':'+40772053562','areaServed':[{'@type':'City','name':'București'},{'@type':'AdministrativeArea','name':'Ilfov'}]};
+const tags=d=>'<div class="case-tags"><span class="case-tag">'+esc(d.type)+'</span><span class="case-tag neutral">'+esc(d.area+' · '+d.region)+'</span></div>';
+const img=(p,cls='',lazy=true)=>'<img '+(cls?'class="'+cls+'" ':'')+'src="/'+esc(p.file)+'" width="'+Number(p.width)+'" height="'+Number(p.height)+'" alt="'+esc(p.alt)+'" '+(lazy?'loading="lazy"':'fetchpriority="high"')+' decoding="async">';
+const wa=d=>'https://wa.me/40772053562?text='+encodeURIComponent(d?'Bună ziua! Am văzut intervenția documentată din '+d.area+' și aș dori o ofertă pentru o lucrare similară.':'Bună ziua! Am consultat intervențiile documentate și aș dori o ofertă de curățenie.');
+const cta=d=>'<aside class="case-cta"><h2>Ai nevoie de o intervenție similară?</h2><p>Spune-ne ce dorești să curățăm, zona și câteva detalii despre proprietate. Îți confirmăm serviciile, costul și disponibilitatea înainte de programare.</p><div class="actions"><a class="btn btn-primary" href="'+esc(wa(d))+'" target="_blank" rel="noopener">Cere ofertă pe WhatsApp</a><a class="btn btn-ghost" href="/preturi/">Vezi prețurile</a></div></aside>';
+const render=(meta,main,schema)=>pageTemplate.replace(/{{(\w+)}}/g,(_,k)=>({title:esc(meta.title),description:esc(meta.description),canonical:esc(meta.canonical),ogtype:esc(meta.ogtype),image:esc(meta.image),imageAlt:esc(meta.imageAlt),schema:json({'@context':'https://schema.org','@graph':schema}),header,footer,main})[k]??'');
+const options=(values)=>values.map(v=>'<option value="'+esc(v)+'">'+esc(v)+'</option>').join('');
+const distinct=vs=>[...new Set(vs)].sort((a,b)=>a.localeCompare(b,'ro'));
+const listingCards=data.map(d=>'<article class="case-card" data-case-card data-date="'+esc(d.date)+'" data-services="'+esc(json(d.services))+'" data-zone="'+esc(d.area)+'" data-property="'+esc(d.property)+'"><a href="'+url(d)+'" aria-label="'+esc(d.title)+'">'+img(d.photos[0])+'</a><div class="case-card-body"><p class="case-meta"><time datetime="'+d.date+'">'+esc(d.dateLabel)+'</time> · '+esc(d.city)+'</p>'+tags(d)+'<h2><a href="'+url(d)+'">'+esc(d.title)+'</a></h2><p>'+esc(d.description)+'</p><a class="btn btn-ghost" href="'+url(d)+'">Vezi intervenția →</a></div></article>').join('');
+const mainListing='<section class="case-hero"><div class="case-shell">'+crumb('Intervenții documentate')+'<div class="listing-intro"><h1>Intervenții de curățenie documentate în București și Ilfov</h1><p class="case-lead">Lucrări reale efectuate personal de Petru și Inés. Descoperă contextul, serviciile, metodele de lucru și fotografiile autentice ale intervențiilor noastre.</p></div></div></section><section class="case-shell case-block" aria-label="Lista intervențiilor"><form class="filters" data-case-filters hidden><label>Serviciu<select name="service"><option value="">Toate serviciile</option>'+options(distinct(data.flatMap(d=>d.services)))+'</select></label><label>Zonă<select name="zone"><option value="">Toate zonele</option>'+options(distinct(data.map(d=>d.area)))+'</select></label><label>Proprietate<select name="property"><option value="">Toate tipurile</option>'+options(distinct(data.map(d=>d.property)))+'</select></label><label>Sortare<select name="sort"><option value="newest">Cele mai recente</option><option value="oldest">Cele mai vechi</option></select></label></form><p class="case-results" aria-live="polite" data-case-count>'+data.length+(data.length===1?' intervenție documentată':' intervenții documentate')+'</p><div class="case-grid" data-case-grid>'+listingCards+'</div><p data-case-empty hidden>Nicio intervenție nu corespunde filtrelor alese.</p>'+cta(null)+'</section>';
+const listMeta={title:'Intervenții de curățenie documentate în București și Ilfov | Petru & Inés',description:'Descoperă intervențiile reale efectuate de Petru & Inés în București și Ilfov: servicii, metode de curățare, fotografii autentice și rezultate documentate.',canonical:base+'/interventii/',ogtype:'website',image:base+'/'+data[0].ogImage,imageAlt:'Intervenție de curățenie Petru & Inés în Lacul Tei'};
+write('interventii/index.html',render(listMeta,mainListing,[business,breadcrumb(),{'@type':'CollectionPage','@id':listMeta.canonical+'#page','url':listMeta.canonical,'name':listMeta.title,'description':listMeta.description,'inLanguage':'ro','publisher':{'@id':business['@id']},'mainEntity':{'@type':'ItemList','numberOfItems':data.length,'itemListElement':data.map((d,i)=>({'@type':'ListItem','position':i+1,'url':base+url(d),'name':d.title}))}}]));
+for(const d of data){
+ const section=s=>'<section class="case-block" id="'+esc(s.id)+'"><h2>'+esc(s.title)+'</h2>'+ (s.paragraphs||[]).map(p=>'<p>'+esc(p)+'</p>').join('')+(s.groups?'<div class="task-grid">'+s.groups.map(g=>'<div class="task-group"><h3>'+esc(g.title)+'</h3><ul>'+g.items.map(i=>'<li>'+esc(i)+'</li>').join('')+'</ul></div>').join('')+'</div>':'')+'</section>';
+ const gallery='<section class="case-block" id="fotografii"><h2>Fotografii din intervenție</h2><p>Imagini autentice realizate la locația clientului. Selectează o fotografie pentru a o vedea la dimensiune mai mare.</p><div class="photo-grid">'+d.photos.map(p=>'<figure><a href="/'+esc(p.file)+'" target="_blank" rel="noopener" aria-label="'+esc(p.alt)+'">'+img(p)+'</a><figcaption>'+esc(p.caption)+'</figcaption></figure>').join('')+'</div></section>';
+ const faq='<section id="intrebari" class="case-block case-faq"><h2>Întrebări frecvente</h2>'+d.faq.map(q=>'<details><summary>'+esc(q.q)+'</summary><p>'+esc(q.a)+'</p></details>').join('')+'</section>';
+ const related='<section id="servicii" class="case-block"><h2>Servicii asociate</h2><div class="case-related">'+d.links.map(l=>'<a href="'+esc(l.url)+'"><strong>'+esc(l.title)+' →</strong><span>'+esc(l.description)+'</span></a>').join('')+'</div></section>';
+ const similar=data.filter(x=>x.slug!==d.slug&&x.services.some(s=>d.services.includes(s))).slice(0,3);
+ const other=similar.length?'<section class="case-block"><h2>Intervenții similare</h2><div class="case-related">'+similar.map(s=>'<a href="'+url(s)+'"><strong>'+esc(s.title)+'</strong><span>'+esc(s.area+' · '+s.dateLabel)+'</span></a>').join('')+'</div></section>':'';
+ const toc='<nav class="case-toc" aria-label="Cuprinsul intervenției"><strong>Cuprins</strong>'+[...d.sections.map(s=>[s.id,s.title]),['fotografii','Fotografii'],['intrebari','Întrebări frecvente'],['servicii','Servicii asociate']].map(([id,t])=>'<a href="#'+esc(id)+'">'+esc(t)+'</a>').join('')+'</nav>';
+ const main='<article><header class="case-hero"><div class="case-shell">'+crumb(d.area+': '+d.type,true)+'<div class="hero-split"><div>'+tags(d)+'<h1>'+esc(d.title)+'</h1><p class="case-meta">Intervenție realizată la <time datetime="'+d.date+'">'+esc(d.dateLabel)+'</time> · Petru &amp; Inés</p><p class="case-lead">'+esc(d.summary)+'</p></div><figure class="case-cover-wrap">'+img(d.photos[0],'case-cover',false)+'<figcaption>'+esc(d.photos[0].caption)+'</figcaption></figure></div><dl class="case-facts">'+d.facts.map(f=>'<div><dt>'+esc(f.label)+'</dt><dd>'+esc(f.value)+'</dd></div>').join('')+'</dl></div></header><div class="case-shell case-layout">'+toc+'<div class="case-content">'+d.sections.map(section).join('')+gallery+faq+related+other+cta(d)+'<p class="case-meta"><a href="/despre-noi/">Despre Petru și Inés</a> · <a href="/interventii/">Toate intervențiile</a></p></div></div></article>';
+ const canonical=base+url(d);
+ const schemaArticle={'@type':'Article','@id':canonical+'#article','mainEntityOfPage':{'@type':'WebPage','@id':canonical},'headline':d.title,'description':d.description,'datePublished':d.published,'inLanguage':'ro','author':{'@id':business['@id']},'publisher':{'@id':business['@id']},'image':d.photos.map(p=>({'@type':'ImageObject','url':abs(p.file),'width':p.width,'height':p.height,'caption':p.caption})),'contentLocation':{'@type':'Place','name':d.area+', '+d.region+', '+d.city+', România'},'about':d.links.map(l=>({'@type':'Service','name':l.title,'url':base+l.url,'provider':{'@id':business['@id']}})),'isPartOf':{'@id':base+'/interventii/#page'}};
+ write('interventii/'+d.slug+'/index.html',render({title:d.seoTitle,description:d.description,canonical,ogtype:'article',image:abs(d.ogImage),imageAlt:d.title},main,[business,breadcrumb(d),schemaArticle]));
+}
+// Replace only intervention URLs managed by the generator; preserve all other entries.
+const sitemap=read('sitemap.xml').replace(/\s*<url>\s*<loc>https:\/\/petruandines\.com\/interventii\/(?:[^<]*)<\/loc>[\s\S]*?<\/url>/g,'');
+const entries=['  <url><loc>'+base+'/interventii/</loc><lastmod>'+data.map(d=>d.published).sort().at(-1)+'</lastmod></url>',...data.map(d=>'  <url>\n    <loc>'+base+url(d)+'</loc>\n    <lastmod>'+d.published+'</lastmod>\n'+d.photos.map(p=>'    <image:image><image:loc>'+abs(p.file)+'</image:loc></image:image>').join('\n')+'\n  </url>')].join('\n');
+write('sitemap.xml',sitemap.replace('</urlset>',entries+'\n</urlset>'));
+console.log('Generate:',data.length,'intervenții');
