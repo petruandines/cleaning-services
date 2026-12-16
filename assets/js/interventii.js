@@ -7,7 +7,7 @@
   const empty=document.querySelector('[data-case-empty]');
   function update(){
     const filters=new FormData(form);
-    const sorted=cards.slice().sort((a,b)=>filters.get('sort')==='oldest'?a.dataset.date.localeCompare(b.dataset.date):b.dataset.date.localeCompare(a.dataset.date));
+    const sorted=filters.get('sort')==='oldest'?cards.slice().reverse():cards.slice();
     let visible=0;
     for(const card of sorted){
       const service=filters.get('service'),zone=filters.get('zone'),property=filters.get('property');
