@@ -2,7 +2,7 @@
   "slug": "curatenie-premium-apartament-duplex-tei-bucuresti",
   "title": "Curățenie premium într-un apartament duplex din Tei, București",
   "seoTitle": "Curățenie premium duplex și tapițerie în Tei, București | Petru & Inés",
-  "description": "Intervenție reală în Lacul Tei, Sectorul 2: curățenie premium într-un duplex recent cumpărat, saltele, mochete, scaune și 3 aparate AC. Fotografii autentice.",
+  "description": "Curățenie premium în Lacul Tei, Sectorul 2, București: apartament duplex recent achiziționat, 2 saltele, 19 mochete și protecții textile, 3 aparate AC.",
   "date": "2026-12-14",
   "dateLabel": "14 decembrie 2026",
   "published": "2026-12-16",
@@ -16,7 +16,7 @@
     "Curățare tapițerie",
     "Igienizare AC"
   ],
-  "summary": "La 14 decembrie 2026, Petru & Inés au efectuat o curățenie generală premium într-un apartament duplex recent achiziționat, în zona Lacul Tei, Sectorul 2, București. Lucrarea a cuprins ambele niveluri, curățarea saltelelor, pernelor, cadrelor de pat, scaunelor și mochetelor, precum și igienizarea a trei aparate de aer condiționat.",
+  "summary": "La 14 decembrie 2026, Petru & Inés au realizat o intervenție de curățenie generală premium într-un apartament duplex recent achiziționat, în Lacul Tei, Sectorul 2, București. Pe parcursul a 13 ore și 30 de minute, echipa a lucrat la ambele niveluri ale locuinței, a curățat două saltele double pe ambele fețe, 4 scaune, pernele canapelei, cadrele de pat, mochetele și protecțiile textile ale scării interioare și a igienizat trei aparate de aer condiționat.",
   "facts": [
     {
       "label": "Zonă",
@@ -41,74 +41,123 @@
     {
       "label": "Saltele",
       "value": "2, pe ambele fețe"
+    },
+    {
+      "label": "Grupuri sanitare",
+      "value": "2"
+    },
+    {
+      "label": "Mochete și protecții textile",
+      "value": "4 + 15 trepte"
+    },
+    {
+      "label": "Aparate AC",
+      "value": "3"
     }
   ],
   "sections": [
     {
       "id": "context",
-      "title": "Contextul intervenției",
+      "title": "Contextul și particularitățile locuinței",
       "paragraphs": [
-        "Locuința fusese recent achiziționată. Clienta a solicitat o curățenie temeinică, nu doar o întreținere obișnuită. În același timp, o serie de obiecte textile necesitau curățare profesională.",
-        "Apartamentul este organizat pe două niveluri, cu scară interioară. La etaj se află două camere, o baie cu cadă și un balcon. La nivelul inferior sunt livingul, bucătăria, debaraua, toaleta de serviciu și un balcon."
+        "Apartamentul fusese cumpărat recent, iar intervenția a avut ca obiectiv o curățenie temeinică a întregii locuințe, împreună cu tratarea elementelor textile care necesitau curățare profesională. Spre deosebire de o intervenție de întreținere periodică, lucrarea a reunit mai multe servicii distincte într-o singură programare.",
+        "Proprietatea este un duplex cu două niveluri, conectate printr-o scară interioară. Distribuția spațiilor a însemnat lucrul succesiv atât în zonele de zi, cât și în camerele de la etaj, bucătărie și grupurile sanitare."
+      ],
+      "groups": [
+        {
+          "title": "Nivelul inferior",
+          "items": [
+            "Living și bucătărie",
+            "Debara",
+            "Toaletă de serviciu",
+            "Balcon"
+          ]
+        },
+        {
+          "title": "Nivelul superior",
+          "items": [
+            "Două camere",
+            "Baie cu cadă",
+            "Balcon"
+          ]
+        },
+        {
+          "title": "Zona de legătură",
+          "items": [
+            "Scară interioară",
+            "15 protecții textile individuale ale treptelor"
+          ]
+        }
       ]
     },
     {
       "id": "situatie",
-      "title": "Situația inițială",
+      "title": "Situația inițială și provocările lucrării",
       "paragraphs": [
-        "Cele două saltele double prezentau urme de urină, transpirație și alte pete. Pe lângă acestea, intervenția a inclus numeroase suprafețe textile: perne ale canapelei, cadre tapițate, scaune și mochete, inclusiv protecțiile textile de pe trepte."
+        "Pe lângă curățenia generală a duplexului, o atenție deosebită a fost acordată celor două saltele double, care prezentau urme de urină, transpirație și alte pete. Curățarea pe ambele fețe a presupus acces la fiecare suprafață, nu doar la partea superioară a saltelei.",
+        "Volumul de textile a fost considerabil: patru mochete, 15 protecții individuale ale treptelor, patru scaune tapițate, perne ale canapelei și două cadre de pat tapițate. În plus, solicitarea a inclus igienizarea a trei aparate AC. Diversitatea obiectelor și a spațiilor explică amploarea intervenției."
       ]
     },
     {
       "id": "operatiuni",
-      "title": "Serviciile efectuate",
+      "title": "Serviciile efectuate, în detaliu",
+      "paragraphs": [
+        "Lucrarea a fost organizată în trei categorii de servicii: curățenie generală premium, curățarea elementelor textile și igienizarea aparatelor de aer condiționat."
+      ],
       "groups": [
         {
           "title": "Curățenie generală premium",
           "items": [
-            "Curățenie temeinică a locuinței pe ambele niveluri.",
-            "Zone rezidențiale, bucătărie, cele două grupuri sanitare, balcoane și scară interioară."
+            "Curățenie temeinică a camerelor și zonelor de zi de pe ambele niveluri.",
+            "Curățenia bucătăriei, a debaralei și a celor două grupuri sanitare: baie cu cadă și toaletă de serviciu.",
+            "Curățenia celor două balcoane și a scării interioare."
           ]
         },
         {
-          "title": "Curățare profesională a textilelor",
+          "title": "Saltele și cadre de pat",
           "items": [
-            "2 saltele double, curățate pe ambele fețe.",
+            "2 saltele double, curățate pe ambele fețe (4 fețe în total).",
+            "2 cadre de pat tapițate incluse în lucrare."
+          ]
+        },
+        {
+          "title": "Canapea și scaune",
+          "items": [
             "3 perne mari și o pernă mică ale canapelei.",
-            "2 cadre de pat tapițate.",
-            "4 scaune tapițate.",
-            "4 mochete și 15 protecții textile individuale ale treptelor."
+            "4 scaune cu tapițerie textilă."
           ]
         },
         {
-          "title": "Igienizare aer condiționat",
+          "title": "Mochete și trepte",
           "items": [
-            "3 aparate de aer condiționat."
+            "4 mochete din locuință.",
+            "15 protecții textile individuale ale treptelor scării interioare."
+          ]
+        },
+        {
+          "title": "Aer condiționat",
+          "items": [
+            "Igienizarea a 3 aparate de aer condiționat în cadrul aceleiași intervenții."
           ]
         }
       ]
     },
     {
       "id": "metodologie",
-      "title": "Metode și echipamente",
+      "title": "Metode, echipamente și abordarea suprafețelor",
       "paragraphs": [
-        "Intervenția a combinat curățenia generală a locuinței cu tratamentul profesional al textilelor. Fotografiile documentează lucrul asupra mochetelor cu echipamentul și accesoriile de curățare. Pentru aceste operațiuni se utilizează metode adaptate materialului și gradului de murdărie; nu toate petele pot fi îndepărtate integral, indiferent de vechime și natura lor.",
-        "În cazul saltelelor, lucrarea s-a efectuat pe ambele fețe. Textilele tratate prin metode umede necesită timp de uscare și ventilare înainte de utilizare."
+        "Pentru mochete și protecțiile textile ale scării, fotografiile documentează lucrul cu echipamentul profesional și accesoriile de extracție. Tratarea separată a fiecărei piese permite abordarea diferitelor dimensiuni și forme, de la mochete de cameră până la elementele individuale ale treptelor.",
+        "Saltelele au fost curățate pe ambele fețe. În cazul petelor de urină sau transpirație, gradul de îndepărtare depinde de vechimea depunerilor, de material și de eventualele tratamente anterioare. Nu promitem eliminarea integrală a tuturor petelor. Textilele tratate prin metode umede trebuie lăsate să se usuce înainte de utilizare.",
+        "Curățenia generală, curățarea textilelor și igienizarea aerului condiționat sunt servicii complementare, cu operațiuni specifice fiecărui tip de suprafață sau echipament. În această lucrare au fost reunite pentru a evita fragmentarea intervenției în mai multe programări."
       ]
     },
     {
       "id": "rezultate",
-      "title": "Rezultatul intervenției",
+      "title": "Durata și amploarea intervenției",
       "paragraphs": [
-        "Lucrarea s-a desfășurat între orele 10:00 și 23:30, timp total de 13 ore și 30 de minute, și a reunit curățenia premium cu serviciile suplimentare de curățare a textilelor și igienizare AC.",
-        "Galeria prezintă fotografii proprii ale lucrării, inclusiv echipamentele în timpul curățării mochetelor și obiectele textile incluse. Nu sunt prezentate drept comparații înainte și după acolo unde nu avem o pereche de imagini confirmată."
-      ]
-    },
-    {
-      "id": "alegere",
-      "title": "Cum a fost aleasă echipa",
-      "paragraphs": [
-        "Potrivit informațiilor comunicate de clientă echipei noastre, aceasta a descoperit Petru & Inés într-o listă de trei firme recomandate prin ChatGPT. După ce a contactat toate cele trei firme, a apreciat răspunsul nostru complet și detaliat. Această relatare descrie experiența individuală a clientei."
+        "Petru și Inés au început intervenția la ora 10:00 și au încheiat-o la ora 23:30, după 13 ore și 30 de minute. Durata reflectă amploarea lucrării: două niveluri ale locuinței, două grupuri sanitare, bucătărie, două balcoane și numeroase servicii suplimentare de curățare a textilelor și igienizare AC.",
+        "Intervenția a cuprins 2 saltele double tratate pe ambele fețe, 4 perne ale canapelei, 2 cadre de pat, 4 scaune, 4 mochete și 15 protecții textile individuale ale treptelor, pe lângă cele 3 aparate de aer condiționat. Fotografiile de mai jos ilustrează obiectele și echipamentele din timpul acestei lucrări.",
+        "Durata și volumul operațiunilor sunt specifice acestui duplex. Pentru o altă locuință, estimarea se face în funcție de suprafață, compartimentare, starea inițială și lista de servicii solicitate."
       ]
     }
   ],
@@ -194,6 +243,18 @@
     {
       "q": "Se pot elimina complet toate petele de pe saltele?",
       "a": "Rezultatul depinde de compoziția materialului, tipul și vechimea petelor și tratamentele aplicate anterior. Eliminarea completă nu poate fi garantată în toate cazurile."
+    },
+    {
+      "q": "Ce a inclus curățarea textilelor din această locuință?",
+      "a": "Două saltele double pe ambele fețe, două cadre de pat tapițate, trei perne mari și o pernă mică ale canapelei, patru scaune, patru mochete și 15 protecții textile individuale ale treptelor."
+    },
+    {
+      "q": "Puteți efectua și igienizarea aerului condiționat în aceeași zi cu o curățenie generală?",
+      "a": "Da. În această intervenție au fost incluse trei aparate AC. Posibilitatea de a combina serviciile și durata se confirmă pentru fiecare programare, în funcție de volumul lucrării."
+    },
+    {
+      "q": "Cum se stabilește costul unei intervenții similare?",
+      "a": "Oferta se stabilește în funcție de compartimentarea și dimensiunea locuinței, starea suprafețelor și serviciile suplimentare solicitate. Pentru o estimare relevantă, ne poți trimite detalii și fotografii pe WhatsApp."
     }
   ],
   "ogImage": "assets/img/interventii/tei/og-tei.jpg"

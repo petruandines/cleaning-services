@@ -29,7 +29,8 @@
 .interventions .case-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
 .interventions .case-card{border:1px solid var(--case-line);border-radius:20px;background:#fff;overflow:hidden;box-shadow:0 8px 26px #173a2510;display:flex;flex-direction:column}
 .interventions .case-card[hidden]{display:none}
-.interventions .case-card img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.interventions .case-card-media{display:block;position:relative;width:100%;aspect-ratio:1/1;overflow:hidden;background:var(--case-bg);flex:none}
+.interventions .case-card-media img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:center}
 .interventions .case-card-body{padding:20px;display:flex;flex-direction:column;flex:1}
 .interventions .case-card h2{font-size:1.5rem;margin:14px 0}
 .interventions .case-card p{font-size:.94rem}
@@ -60,7 +61,9 @@
 .interventions .case-related span{font-size:.88rem;color:#53645a}
 .interventions .case-cta{background:#174e36;color:white;border-radius:20px;padding:30px;margin:30px 0 50px}
 .interventions .case-cta h2,.interventions .case-cta p{color:white}
-.interventions .case-cta .btn-ghost{color:white;border-color:#b1d1b9}
+.interventions .case-cta .btn-ghost{color:#174e36;background:#fff;border-color:#fff}
+.interventions .case-cta .btn-ghost:hover,.interventions .case-cta .btn-ghost:focus-visible{color:#174e36;background:#e5f2e7;border-color:#e5f2e7}
+.interventions .case-cta a:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .interventions a:focus-visible,.interventions select:focus-visible,.interventions summary:focus-visible{outline:3px solid #16842a;outline-offset:3px}
 @media(max-width:850px){.interventions .hero-split{grid-template-columns:1fr;gap:22px}.interventions .hero-split .case-cover{height:320px}.interventions .case-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.interventions .case-layout{grid-template-columns:1fr;gap:0}.interventions .case-toc{position:static;top:auto}.interventions .case-toc a{display:inline-block;margin-right:15px}.interventions .filters{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.interventions .case-shell{width:calc(100% - 30px)}.interventions .case-hero{padding-bottom:25px}.interventions .case-grid,.interventions .photo-grid,.interventions .case-related,.interventions .task-grid{grid-template-columns:1fr}.interventions .case-facts{grid-template-columns:repeat(2,minmax(0,1fr))}.interventions .case-facts div{padding:11px}.interventions .hero-split .case-cover{height:260px}.interventions .case-block{padding:28px 0}.interventions .photo-grid img{height:245px}.interventions .case-cta{padding:20px}.interventions .filters{padding:12px;gap:8px}}
