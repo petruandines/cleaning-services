@@ -69,3 +69,8 @@
 @media(max-width:520px){.interventions .case-shell{width:calc(100% - 30px)}.interventions .case-hero{padding-bottom:25px}.interventions .case-grid,.interventions .photo-grid,.interventions .case-related,.interventions .task-grid{grid-template-columns:1fr}.interventions .case-facts{grid-template-columns:repeat(2,minmax(0,1fr))}.interventions .case-facts div{padding:11px}.interventions .hero-split .case-cover{height:260px}.interventions .case-block{padding:28px 0}.interventions .photo-grid img{height:245px}.interventions .case-cta{padding:20px}.interventions .filters{padding:12px;gap:8px}}
 
 .interventions [hidden]{display:none!important}
+
+.interventions .photo-group+.photo-group{margin-top:32px}
+.interventions .photo-group h3{margin:0 0 15px}
+.interventions .photo-grid figure{display:flex;flex-direction:column}
+.interventions .photo-grid figure a{flex:none}
