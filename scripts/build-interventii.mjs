@@ -26,7 +26,7 @@ header=normalize(header);footer=normalize(footer);
 if(!header.includes('href="/interventii/"'))header=header.replace('<a href="/oferte/">','<a href="/interventii/" aria-current="true">Intervenții</a>\n      <a href="/oferte/">');
 else header=header.replace('href="/interventii/"','href="/interventii/" aria-current="true"');
 if(!footer.includes('href="/interventii/"'))footer=footer.replace('<a href="/preturi/">','<a href="/interventii/">Intervenții documentate</a><a href="/preturi/">');
-const pageTemplate=read('templates/interventii-page.html');
+const pageTemplate=read('scripts/templates/interventii-page.html');
 const crumb=(title,detail=false)=>'<nav class="crumb" aria-label="Fir de navigare"><a href="/">Acasă</a><span aria-hidden="true">/</span>'+ (detail?'<a href="/interventii/">Intervenții</a><span aria-hidden="true">/</span>':'')+'<span aria-current="page">'+esc(title)+'</span></nav>';
 const breadcrumb=(d)=>({'@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':1,'name':'Acasă','item':base+'/'},{'@type':'ListItem','position':2,'name':'Intervenții documentate','item':base+'/interventii/'},...(d?[{'@type':'ListItem','position':3,'name':d.title,'item':base+url(d)}]:[])]});
 const business={'@type':['LocalBusiness','ProfessionalService'],'@id':base+'/#business','name':'Petru & Inés','legalName':'Măcriș Petru Ionatan Persoană Fizică Autorizată','url':base+'/','telephone':'+40772053562','areaServed':[{'@type':'City','name':'București'},{'@type':'AdministrativeArea','name':'Ilfov'}]};
