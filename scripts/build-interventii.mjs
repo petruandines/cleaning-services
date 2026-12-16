@@ -19,7 +19,9 @@ for(const d of data){
 }
 const homepage=read('index.html');
 const extract=(tag)=>homepage.match(new RegExp('<'+tag+'\\b[\\s\\S]*?<\\/'+tag+'>','i'))?.[0];
-let header=extract('header'),footer=extract('footer');
+const footers=homepage.match(/<footer\b[^>]*\bclass="site-footer"[^>]*>[\s\S]*?<\/footer>/gi)||[];
+if(footers.length!==1)throw Error('Footer-ul site-ului trebuie să fie unic');
+let header=extract('header'),footer=footers[0];
 if(!header||!footer)throw Error('Header/footer indisponibile');
 const normalize=s=>s.replaceAll('/cleaning-services/','/').replaceAll('https://petruandines.github.io/catalog','https://petruandines.com/catalog');
 header=normalize(header);footer=normalize(footer);
