@@ -2,7 +2,10 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://petruandines.com/</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://petruandines.com/assets/img/real/petru-curatare-rosturi-gresie-abur.webp</image:loc></image:image>
+    <image:image><image:loc>https://petruandines.com/assets/img/real/curatare-rigola-dus-inainte-dupa.webp</image:loc></image:image>
+    <image:image><image:loc>https://petruandines.com/assets/img/real/curatare-saltea-dubla-inainte-dupa.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://petruandines.com/oferte/</loc>
@@ -17,7 +20,8 @@
   </url>
   <url>
     <loc>https://petruandines.com/curatare-tapiterie-bucuresti/</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://petruandines.com/assets/img/real/curatare-saltea-dubla-inainte-dupa.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://petruandines.com/curatare-canapele-bucuresti/</loc>
@@ -25,7 +29,8 @@
   </url>
   <url>
     <loc>https://petruandines.com/curatare-saltele-bucuresti/</loc>
-    <lastmod>2026-11-24</lastmod>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://petruandines.com/assets/img/real/curatare-saltea-dubla-inainte-dupa.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://petruandines.com/curatare-tapiterie-auto-bucuresti/</loc>
@@ -33,7 +38,9 @@
   </url>
   <url>
     <loc>https://petruandines.com/curatenie-apartamente-bucuresti/</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://petruandines.com/assets/img/real/petru-curatare-rosturi-gresie-abur.webp</image:loc></image:image>
+    <image:image><image:loc>https://petruandines.com/assets/img/real/curatare-rigola-dus-inainte-dupa.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://petruandines.com/curatenie-birouri-bucuresti/</loc>
@@ -73,7 +80,8 @@
   </url>
   <url>
     <loc>https://petruandines.com/despre-noi/</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://petruandines.com/assets/img/real/petru-curatare-rosturi-gresie-abur.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://petruandines.com/contact/</loc>
