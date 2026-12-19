@@ -33,7 +33,7 @@
   </url>
   <url>
     <loc>https://petruandines.com/curatenie-apartamente-bucuresti/</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
   </url>
   <url>
     <loc>https://petruandines.com/curatenie-birouri-bucuresti/</loc>
@@ -101,7 +101,7 @@
     <loc>https://petruandines.com/confidentialitate/</loc>
     <lastmod>2026-11-25</lastmod>
   </url>
-  <url><loc>https://petruandines.com/interventii/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://petruandines.com/interventii/</loc><lastmod>2026-12-19</lastmod></url>
   <url>
     <loc>https://petruandines.com/interventii/curatenie-premium-apartament-duplex-tei-bucuresti/</loc>
     <lastmod>2026-12-16</lastmod>
@@ -147,7 +147,18 @@
     <lastmod>2026-12-18</lastmod>
     <image:image><image:loc>https://petruandines.com/assets/img/oferte/curatenie-personalizata-bucuresti-ilfov-ianuarie-2027.webp</image:loc></image:image>
   </url>
+  <url>
+    <loc>https://petruandines.com/interventii/curatenie-deep-clean-apartament-3-camere-popesti-leordeni/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <image:image><image:loc>https://petruandines.com/assets/img/interventii/popesti-leordeni/petru-spalare-geamuri-popesti-leordeni.webp</image:loc></image:image>
+    <image:image><image:loc>https://petruandines.com/assets/img/interventii/popesti-leordeni/spalare-plasa-insecte.webp</image:loc></image:image>
+    <image:image><image:loc>https://petruandines.com/assets/img/interventii/popesti-leordeni/tamplarie-inainte-curatare.webp</image:loc></image:image>
+    <image:image><image:loc>https://petruandines.com/assets/img/interventii/popesti-leordeni/tamplarie-dupa-curatare.webp</image:loc></image:image>
+    <image:image><image:loc>https://petruandines.com/assets/img/interventii/popesti-leordeni/spatele-tabliei-pat-inainte.webp</image:loc></image:image>
+    <image:image><image:loc>https://petruandines.com/assets/img/interventii/popesti-leordeni/spatele-tabliei-pat-dupa.webp</image:loc></image:image>
+  </url>
 </urlset>
+
 
 
 
