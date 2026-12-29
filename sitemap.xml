@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://petruandines.com/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <image:image><image:loc>https://petruandines.com/assets/img/real/petru-curatare-rosturi-gresie-abur.webp</image:loc></image:image>
     <image:image><image:loc>https://petruandines.com/assets/img/real/curatare-rigola-dus-inainte-dupa.webp</image:loc></image:image>
     <image:image><image:loc>https://petruandines.com/assets/img/real/curatare-saltea-dubla-inainte-dupa.webp</image:loc></image:image>
@@ -38,7 +38,7 @@
   </url>
   <url>
     <loc>https://petruandines.com/curatenie-apartamente-bucuresti/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <image:image><image:loc>https://petruandines.com/assets/img/real/petru-curatare-rosturi-gresie-abur.webp</image:loc></image:image>
     <image:image><image:loc>https://petruandines.com/assets/img/real/curatare-rigola-dus-inainte-dupa.webp</image:loc></image:image>
   </url>
@@ -60,7 +60,7 @@
   </url>
   <url>
     <loc>https://petruandines.com/pentru-companii/</loc>
-    <lastmod>2026-11-24</lastmod>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
     <loc>https://petruandines.com/preturi/</loc>
@@ -109,7 +109,7 @@
     <loc>https://petruandines.com/confidentialitate/</loc>
     <lastmod>2026-11-25</lastmod>
   </url>
-  <url><loc>https://petruandines.com/interventii/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://petruandines.com/interventii/</loc><lastmod>2026-12-29</lastmod></url>
   <url>
     <loc>https://petruandines.com/interventii/curatenie-premium-apartament-duplex-tei-bucuresti/</loc>
     <lastmod>2026-12-16</lastmod>
@@ -178,6 +178,16 @@
     <image:image><image:loc>https://petruandines.com/assets/img/interventii/pallady/tubulatura-hota-exterior-inainte.webp</image:loc></image:image>
     <image:image><image:loc>https://petruandines.com/assets/img/interventii/pallady/tubulatura-hota-exterior-dupa.webp</image:loc></image:image>
     <image:image><image:loc>https://petruandines.com/assets/img/interventii/pallady/capace-transparente-hota.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://petruandines.com/interventii/curatenie-dupa-constructor-apartament-sector-4-bucuresti/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <image:image><image:loc>https://petruandines.com/assets/img/interventii/constructor-sector-4/apartament-nou-inainte.webp</image:loc></image:image>
+    <image:image><image:loc>https://petruandines.com/assets/img/interventii/constructor-sector-4/faianta-texturata-calorifer-inainte.webp</image:loc></image:image>
+    <image:image><image:loc>https://petruandines.com/assets/img/interventii/constructor-sector-4/cada-inainte.webp</image:loc></image:image>
+    <image:image><image:loc>https://petruandines.com/assets/img/interventii/constructor-sector-4/radiator-portprosop-inainte.webp</image:loc></image:image>
+    <image:image><image:loc>https://petruandines.com/assets/img/interventii/constructor-sector-4/bucatarie-inainte.webp</image:loc></image:image>
+    <image:image><image:loc>https://petruandines.com/assets/img/interventii/constructor-sector-4/camera-parchet-inainte.webp</image:loc></image:image>
   </url>
 </urlset>
 
